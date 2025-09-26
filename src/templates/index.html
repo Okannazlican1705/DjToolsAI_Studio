@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Dj Tools Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="welcome-screen">
+    <h1>🎧 Dj Tools Studio</h1>
+    <p>Beat, vokal ve görselin birleştiği dijital sahneye hoş geldin.</p>
+    <button onclick="document.getElementById('studio').style.display='block'">Stüdyoya Gir</button>
+  </div>
+
+  <div id="studio" class="studio-panel" style="display:none;">
+    <form method="POST">
+      <label>🎙️ Vokal Metni:</label><br>
+      <textarea name="text" rows="4" cols="50" placeholder="Şarkı sözlerini buraya yaz..."></textarea><br><br>
+
+      <label>🎛️ Stil:</label>
+      <select name="style">
+        <option value="emotional">Emotional</option>
+        <option value="synthwave">Synthwave</option>
+        <option value="edm">EDM</option>
+        <option value="ru-pop">Ru-pop</option>
+      </select><br><br>
+
+      <label>🎚️ Efektler:</label><br>
+      <input type="checkbox" name="effects" value="reverb"> Reverb
+      <input type="checkbox" name="effects" value="echo"> Echo
+      <input type="checkbox" name="effects" value="pitch_shift"> Pitch Shift<br><br>
+
+      <label>🎵 Beat Süresi (sn):</label>
+      <input type="number" name="duration" value="600" min="10" max="600"><br><br>
+
+      <label>🌍 Dil:</label>
+      <select name="lang">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select><br><br>
+
+      <button type="submit">🎶 Üret</button>
+    </form>
+  </div>
+</body>
+</html>
+{% if final_mix_url %}
+  <div class="output">
+    <h2>🎧 Final Mix</h2>
+    <audio controls src="{{ final_mix_url }}"></audio><br><br>
+    <img src="{{ cover_image_url }}" alt="Kapak Görseli" class="cover"><br><br>
+    <a href="{{ final_mix_url }}" download>
+      <button>🎵 İndir</button>
+    </a>
+  </div>
+{% endif %}
+<img src="{{ url_for('static', filename='cover.jpg') }}" alt="Kapak Görseli" width="100%">
+<link rel="stylesheet" href="/static/style.css">
+<audio controls>
+  <source src="{{ url_for('static', filename='vocal.wav') }}" type="audio/wav">
+  Tarayıcınız ses oynatmayı desteklemiyor.
+</audio>
