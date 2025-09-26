@@ -42,3 +42,5 @@ GitHub: github.com/DjAwaly
 Tüm modüller `requirements.txt` dosyasında tanımlıdır.  
 Dosya, AI vokal motoru ve sahne arayüzü için optimize edilmiştir.  
 Her güncellemeden sonra `pip freeze > requirements.txt` komutu ile senkronize edilmelidir.
+
+
