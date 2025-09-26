@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Dj Tools AI Studio 🎧
 
 Beat, vokal ve görselin birleştiği dijital sahneye hoş geldin.  
@@ -44,3 +45,7 @@ Dosya, AI vokal motoru ve sahne arayüzü için optimize edilmiştir.
 Her güncellemeden sonra `pip freeze > requirements.txt` komutu ile senkronize edilmelidir.
 
 
+=======
+# DjToolsAI_Studio
+AI vokal ve beat motoru ile dijital sahne altyapısı
+>>>>>>> 05bd6aa0ba8b1a0286b47f0944f54f2bdf6df4e2
